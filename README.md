@@ -1,6 +1,6 @@
 # Conteo paralelo de números primos con C y MPI
 
-Implementación en C99 y MPI del conteo de números primos sobre matrices de enteros, evaluada sobre un clúster Beowulf de 6 nodos Linux con red Fast Ethernet (100 Mbps). Utiliza un esquema Master/Worker con asignación estática ponderada para compensar nodos heterogéneos y evitar duplicación de memoria en el proceso raíz.
+Implementación en C99 y MPI del conteo de números primos sobre matrices de enteros, evaluada sobre un clúster Beowulf de 6 nodos Linux con red Fast Ethernet (100 Mbps). Utiliza un esquema Master/Worker con asignación estática ponderada para compensar la diferencia de rendimiento entre nodos.
 
 ## Compilación y uso
 
