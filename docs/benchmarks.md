@@ -38,7 +38,7 @@ Con esta asignación, el techo físico estimado de speedup para 6 nodos pasa de 
 | | | 4 | 384,76 | 3,40x | 85,0% | 20,36 | 364,39 |
 | | | 6 | 268,99 | 4,86x | 81,0% | 34,82 | 234,17 |
 
-Los tamaños intermedios (`6000`, `10000`, `14000`) mantienen el mismo comportamiento y se encuentran en [`paralelo_21_corridas.csv`](../results/csv/paralelo_21_corridas.csv).
+Los tamaños intermedios (`6000`, `10000`, `14000`) mantienen el mismo comportamiento y se encuentran en [`paralelo.csv`](../results/csv/paralelo.csv) (junto con las 3 repeticiones secuenciales por tamaño en [`secuencial.csv`](../results/csv/secuencial.csv)).
 
 <p align="center">
   <img src="../results/figures/speedup_hardware_vs_red.png" width="660" alt="Escalabilidad fuerte: speedup frente al límite físico del clúster">
