@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 68" width="460" height="68" role="img" aria-labelledby="title">
+  <title id="title">mpi-conteo-primos (light)</title>
+  <g id="emblem">
+    <path d="M 17 20 H 53 M 17 20 V 48 H 53 M 35 20 V 48 M 53 20 V 48" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="9" y="12" width="16" height="16" rx="4" fill="#2563EB"/>
+    <rect x="28" y="13" width="14" height="14" rx="3.5" fill="#0F172A"/>
+    <rect x="46" y="13" width="14" height="14" rx="3.5" fill="#0F172A"/>
+    <rect x="10" y="41" width="14" height="14" rx="3.5" fill="#0F172A"/>
+    <rect x="28" y="41" width="14" height="14" rx="3.5" fill="#0F172A"/>
+    <rect x="46" y="41" width="14" height="14" rx="3.5" fill="#0F172A"/>
+    <circle cx="35" cy="20" r="2.4" fill="#38BDF8"/>
+    <circle cx="53" cy="20" r="2.4" fill="#38BDF8"/>
+    <circle cx="53" cy="48" r="2.4" fill="#38BDF8"/>
+  </g>
+  <g id="wordmark">
+    <text x="76" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.4" fill="#0F172A">mpi-conteo-primos</text>
+    <text x="77" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#475569">C99 · MPI · Beowulf Cluster Benchmarks</text>
+  </g>
+</svg>

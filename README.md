@@ -1,4 +1,8 @@
-# Conteo paralelo de números primos con C y MPI
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
+  <img alt="mpi-conteo-primos" src="./assets/header-light.svg" width="380" />
+</picture>
 
 ![C99](https://img.shields.io/badge/C-C99-00599C?style=flat&logo=c&logoColor=white)
 ![MPI](https://img.shields.io/badge/MPI-OpenMPI%20%7C%20MPICH-2E7D32?style=flat)
@@ -114,6 +118,9 @@ mpi-conteo-primos/
 │   ├── generar_matriz_bin.c       # Generador determinista de matrices binarias
 │   ├── primos_secuencial.c        # Implementación secuencial de referencia
 │   └── primos_paralelo.c          # Implementación paralela en MPI
+├── assets/
+│   ├── header-dark.svg            # Encabezado SVG (modo oscuro)
+│   └── header-light.svg           # Encabezado SVG (modo claro)
 ├── docs/
 │   └── benchmarks.md              # Metodología, análisis de red y limitaciones
 ├── scripts/
