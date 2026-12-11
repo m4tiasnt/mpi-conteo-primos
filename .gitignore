@@ -1,0 +1,17 @@
+# Binarios compilados
+bin/
+*.o
+*.out
+
+# Matrices binarias generadas (pueden pesar hasta 1 GB)
+*.bin
+
+# Logs y temporales
+*.log
+*.tmp
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
