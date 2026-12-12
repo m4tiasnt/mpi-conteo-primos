@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
-  <img alt="mpi-conteo-primos" src="./assets/header-light.svg" width="380" />
+  <img alt="mpi-conteo-primos" src="./assets/header-light.svg" width="310" />
 </picture>
 
 ![C99](https://img.shields.io/badge/C-C99-00599C?style=flat&logo=c&logoColor=white)
