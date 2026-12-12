@@ -9,6 +9,8 @@
 
 set -euo pipefail
 
+cd "$(dirname "$0")/.."
+
 DIMENSIONES="${1:-2000 4000}"
 PROCESOS="${2:-2 4}"
 PESO_MASTER="${3:-1.0}"

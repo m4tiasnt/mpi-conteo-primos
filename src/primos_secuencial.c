@@ -20,7 +20,6 @@
 #include <math.h>
 #include <limits.h>
 #include <time.h>
-#include <fcntl.h>
 
 static int es_primo(int n)
 {

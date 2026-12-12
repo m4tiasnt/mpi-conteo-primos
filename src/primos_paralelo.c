@@ -22,9 +22,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-#include <time.h>
 #include <limits.h>
-#include <fcntl.h>
 #include <mpi.h>
 
 static inline int es_primo(int n)
@@ -64,6 +62,10 @@ int main(int argc, char *argv[])
     int *carga_por_proceso = malloc((size_t)size * sizeof(int));
     int *desplazamientos = malloc((size_t)size * sizeof(int));
     int *matriz_completa = NULL;
+    if (!carga_por_proceso || !desplazamientos) {
+        fprintf(stderr, "Error: fallo malloc en tablas de distribución (rank %d)\n", rank);
+        MPI_Abort(MPI_COMM_WORLD, EXIT_FAILURE);
+    }
 
     /* Preparación del programa */
     if (rank == 0) {
@@ -197,6 +199,10 @@ int main(int argc, char *argv[])
         durs_distribucion = malloc((size_t)size * sizeof(*durs_distribucion));
         durs_computo = malloc((size_t)size * sizeof(*durs_computo));
         durs_reduce_espera = malloc((size_t)size * sizeof(*durs_reduce_espera));
+        if (!durs_distribucion || !durs_computo || !durs_reduce_espera) {
+            fprintf(stderr, "Error: fallo malloc en buffers de métricas\n");
+            MPI_Abort(MPI_COMM_WORLD, EXIT_FAILURE);
+        }
     }
     MPI_Gather(&dur_distribucion_local, 1, MPI_DOUBLE, durs_distribucion, 1, MPI_DOUBLE, 0, MPI_COMM_WORLD);
     MPI_Gather(&dur_computo_local, 1, MPI_DOUBLE, durs_computo, 1, MPI_DOUBLE, 0, MPI_COMM_WORLD);

@@ -8,7 +8,7 @@
 ![MPI](https://img.shields.io/badge/MPI-OpenMPI%20%7C%20MPICH-2E7D32?style=flat)
 ![Linux](https://img.shields.io/badge/Linux-Beowulf%20Cluster-FCC624?style=flat&logo=linux&logoColor=black)
 
-Implementación en C99 y MPI del conteo de números primos sobre matrices de enteros, evaluada sobre un clúster Beowulf de 6 nodos Linux con red Fast Ethernet (100 Mbps). Utiliza un esquema Master/Worker con asignación estática ponderada para compensar la diferencia de rendimiento entre nodos.
+Implementación en C99 y MPI del conteo de números primos sobre matrices de enteros, evaluada sobre un clúster Beowulf de 6 nodos Linux conectados por red Ethernet local. Utiliza un esquema Master/Worker con asignación estática ponderada para compensar la diferencia de rendimiento entre nodos.
 
 [Compilación y uso](#compilación-y-uso) · [Arquitectura](#arquitectura) · [Resultados](#resumen-de-resultados) · [Análisis completo](docs/benchmarks.md)
 
@@ -87,7 +87,7 @@ flowchart LR
 
 - **Primalidad (`es_primo`):** división tentativa optimizada probando divisores impares hasta `floor(sqrt(n))`, con complejidad `O(sqrt(n))` por elemento e independencia total entre celdas.
 - **Distribución (`MPI_Scatter` + `MPI_Scatterv`):** `Rank 0` lee la matriz binaria, calcula los bloques y los distribuye a los workers. En el proceso raíz se pasa `MPI_IN_PLACE` como buffer de recepción para reutilizar el bloque inicial ya cargado sin duplicar memoria.
-- **Balanceo heterogéneo (`peso_master`):** la porción del maestro se calcula como `N_master = floor(N * W / (W + P - 1))` y el resto se reparte equitativamente entre los `P - 1` workers. Con `W = 0.60` en el clúster, el desbalance de tiempo de CPU se mantuvo por debajo del 0,30%.
+- **Balanceo heterogéneo (`peso_master`):** la porción del maestro se calcula como `N_master = floor(N * W / (W + P - 1))` y el resto se reparte equitativamente entre los `P - 1` workers. Con `W = 0.60` en el clúster, el desbalance de tiempo de CPU se mantuvo por debajo del 0,4%.
 - **Consolidación (`MPI_Reduce`):** cada proceso suma sus conteos locales y reduce el total con `MPI_SUM` en `Rank 0`.
 
 ## Resumen de resultados
@@ -102,7 +102,7 @@ Evaluación sobre un clúster Beowulf de 6 nodos (`peso_master = 0.60`, matrices
 | 16000 x 16000 | 1307,51 | 836,28 / 1,56x | 384,76 / 3,40x | 268,99 / 4,86x | 34,82 |
 
 > [!IMPORTANT]
-> Con `P = 4` se registró la mayor eficiencia (85,0%-85,4%). Con `P = 6` el speedup de cómputo puro alcanzó `5,58x` (99,6% del techo físico estimado de `5,60x`), pero la transferencia secuencial por Fast Ethernet (11,7%-14,0% del tiempo total) acotó el speedup global a `4,86x-4,93x`.
+> Con `P = 4` se registró la mayor eficiencia (85,0%-85,4%). Con `P = 6` el speedup de cómputo puro alcanzó `5,58x` (99,6% del techo físico estimado de `5,60x`), pero la transferencia secuencial por red (11,7%-14,0% del tiempo total) acotó el speedup global a `4,80x-4,93x`.
 
 <p align="center">
   <img src="results/figures/speedup_hardware_vs_red.png" width="640" alt="Escalabilidad fuerte: speedup frente al límite físico del clúster">

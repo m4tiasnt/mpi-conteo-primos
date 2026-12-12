@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
+#include <limits.h>
 
 int main(int argc, char *argv[]) {
     if (argc < 4) {
@@ -11,6 +11,11 @@ int main(int argc, char *argv[]) {
     int R = atoi(argv[2]);
     int vmax = atoi(argv[3]);
     const char *out = (argc >= 5) ? argv[4] : "matriz.bin";
+
+    if (M <= 0 || R <= 0 || vmax <= 0 || (long long)M * R > INT_MAX) {
+        fprintf(stderr, "Error: dimensiones o vmax inválidos (M=%d, R=%d, vmax=%d)\n", M, R, vmax);
+        return 1;
+    }
     
     FILE *fp = fopen(out, "wb");
     if (!fp) {

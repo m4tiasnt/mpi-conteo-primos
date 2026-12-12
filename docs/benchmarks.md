@@ -4,9 +4,9 @@ Este documento detalla el entorno de pruebas, las mediciones completas y el aná
 
 ## Entorno y protocolo
 
-- **Clúster:** 6 nodos Linux (Debian) con procesadores AMD Athlon 64 mononúcleo (2,0-2,2 GHz), entre 0,93 GB y 1,92 GB de RAM por nodo e interconexión Fast Ethernet dedicada de 100 Mbps.
-- **Conjuntos de prueba:** 7 matrices cuadradas generadas con semilla fija y enteros uniformes en `[0, 10^8)`, desde `4000 x 4000` (16 millones de elementos, 61 MB) hasta `16000 x 16000` (256 millones, 1024 MB). El tamaño máximo estuvo acotado por la RAM física disponible en los nodos para evitar paginación en disco (swap).
-- **Repeticiones:** 3 corridas por tamaño para la línea base secuencial (coeficiente de variación < 0,01% en todos los casos) y 1 corrida por cada una de las 21 configuraciones paralelas (`P = 2, 4, 6` en los 7 tamaños). En todas las ejecuciones se verificó coincidencia exacta en la cantidad de primos respecto de la versión secuencial.
+- **Clúster:** 6 nodos Linux (Debian) con procesadores AMD Athlon 64 mononúcleo (2,0 GHz), entre 0,93 GB y 1,92 GB de RAM por nodo e interconexión Ethernet local dedicada.
+- **Conjuntos de prueba:** 7 matrices cuadradas generadas con semilla fija y enteros uniformes en `[0, 10^8)`, desde `4000 x 4000` (16 millones de elementos, 64 MB) hasta `16000 x 16000` (256 millones, 1024 MB). El tamaño máximo estuvo acotado por la RAM física disponible en los nodos para evitar paginación en disco (swap).
+- **Repeticiones:** 3 corridas por tamaño para la línea base secuencial (coeficiente de variación < 0,02% en todos los casos) y 1 corrida por cada una de las 21 configuraciones paralelas (`P = 2, 4, 6` en los 7 tamaños). En todas las ejecuciones se verificó coincidencia exacta en la cantidad de primos respecto de la versión secuencial.
 
 ## Calibración del balanceo heterogéneo
 
@@ -19,7 +19,7 @@ N_master = floor(N * W / (W + P - 1))
 N_worker = floor((N - N_master) / (P - 1))
 ```
 
-Con esta asignación, el techo físico estimado de speedup para 6 nodos pasa de `6,0x` a `5,60x` (`0,60 + 5`). En las corridas medidas, el desbalance aritmético de tiempo de CPU entre procesos quedó por debajo del 0,30%.
+Con esta asignación, el techo físico estimado de speedup para 6 nodos pasa de `6,0x` a `5,60x` (`0,60 + 5`). En las corridas medidas, el desbalance aritmético de tiempo de CPU entre procesos quedó por debajo del 0,4%.
 
 ## Resultados completos
 
@@ -46,13 +46,13 @@ Los tamaños intermedios (`6000`, `10000`, `14000`) mantienen el mismo comportam
 
 ## Cuello de botella de red y desfase temporal
 
-En `P = 6`, el tiempo de `MPI_Scatterv` sobre Fast Ethernet representó entre el 11,7% y el 14,0% del tiempo total (1,94 s en `4000 x 4000` y 34,82 s en `16000 x 16000`). Al descontar la red, el speedup de cómputo puro alcanzó `5,58x`, equivalente al 99,6% del límite físico heterogéneo (`5,60x`).
+En `P = 6`, el tiempo de `MPI_Scatterv` sobre la red local representó entre el 11,7% y el 14,0% del tiempo total (1,94 s en `4000 x 4000` y 34,82 s en `16000 x 16000`). Al descontar la red, el speedup de cómputo puro alcanzó `5,58x`, equivalente al 99,6% del límite físico heterogéneo (`5,60x`).
 
 <p align="center">
   <img src="../results/figures/desglose_computo_vs_red.png" width="660" alt="Desglose de tiempo paralelo en P=6 entre cómputo y red">
 </p>
 
-Además de la fracción secuencial prevista por la Ley de Amdahl, la transmisión secuencial desde `Rank 0` desfasa el inicio del cálculo entre workers. En `16000 x 16000` con `P = 6`, `Rank 1` recibe su bloque cerca del segundo 4 y termina alrededor del segundo 238, quedando ocioso ~31 s hasta que el maestro finaliza en el segundo 269 y completa `MPI_Reduce`. Ese desfase introduce entre un 13% y un 16% de tiempo muerto en los primeros workers pese al balanceo de CPU:
+Además de la fracción secuencial prevista por la Ley de Amdahl, la transmisión secuencial desde `Rank 0` desfasa el inicio del cálculo entre workers. En `16000 x 16000` con `P = 6`, `Rank 1` recibe su bloque cerca del segundo 4 y termina alrededor del segundo 238, quedando ocioso ~31 s hasta que el maestro finaliza en el segundo 269 y completa `MPI_Reduce`. Ese desfase introduce entre un 11,6% y un 14,0% de tiempo muerto sobre el tiempo total en los primeros workers pese al balanceo de CPU:
 
 ```text
 Tiempo (s)  0s        35s                                      238s      269s
